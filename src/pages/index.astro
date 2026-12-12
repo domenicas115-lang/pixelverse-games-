@@ -1,11 +1,148 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import GameCard from '../components/GameCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const destacados = [
+  {
+    titulo: "Cyber Shadow: Neon City",
+    genero: "Acción / Aventura",
+    precio: "49.99",
+    plataforma: "PS5 / PC",
+    imagen: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    titulo: "Elden Valkyrie",
+    genero: "Aventura",
+    precio: "59.99",
+    plataforma: "Multiplataforma",
+    imagen: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    titulo: "BioHazard: Outbreak Zero",
+    genero: "Survival Horror",
+    precio: "39.99",
+    plataforma: "PC / Xbox",
+    imagen: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80"
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout title="Inicio">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tag">NUEVA TEMPORADA 2026</span>
+      <h1>Explora mundos sin límites en <span>PixelVerse</span></h1>
+      <p>Descubre los mejores títulos de acción, aventura y terror con descuentos exclusivos para gamers.</p>
+      <div class="hero-buttons">
+        <a href="/catalogo" class="btn-primary">Ver Catálogo Completo</a>
+        <a href="/comunidad" class="btn-secondary">Leer Reseñas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <h2 class="section-title">🔥 Juegos Destacados de la Semana</h2>
+    <div class="grid">
+      {destacados.map((juego) => (
+        <GameCard 
+          titulo={juego.titulo}
+          genero={juego.genero}
+          precio={juego.precio}
+          plataforma={juego.plataforma}
+          imagen={juego.imagen}
+        />
+      ))}
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .hero {
+    margin-top: 2rem;
+    padding: 4.5rem 2.5rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2b142c 0%, #16111a 100%);
+    border: 1px solid #ff4d8d55;
+    text-align: center;
+  }
+
+  .tag {
+    background-color: #ff4d8d22;
+    color: #ff75a8;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border: 1px solid #ff4d8d;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+    margin: 1.2rem 0;
+    line-height: 1.2;
+  }
+
+  .hero h1 span {
+    color: #ff4d8d;
+  }
+
+  .hero p {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: #d1c1cb;
+    font-size: 1.1rem;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background-color: #ff4d8d;
+    color: white;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background-color: #e03573;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: #ff85b3;
+    border: 2px solid #ff4d8d;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ff4d8d22;
+  }
+
+  .featured {
+    margin-top: 4rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.8rem;
+    border-left: 5px solid #ff4d8d;
+    padding-left: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+  }
+</style>

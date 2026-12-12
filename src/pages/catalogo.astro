@@ -1,0 +1,144 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import GameCard from '../components/GameCard.astro';
+
+const catalogoJuegos = [
+  {
+    titulo: "God fo War",
+    genero: "Accion",
+    precio: "49.99",
+    plataforma: "PS5 / PC",
+    imagen: "/imagenes/650_1200.jpeg"
+  },
+  {
+    titulo: "GTA VI",
+    genero: "Aventura",
+    precio: "59.99",
+    plataforma: "Multiplataforma",
+    imagen: "/imagenes/images (4).jpeg"
+  },
+  {
+    titulo: "Residentevil",
+    genero: "Terror",
+    precio: "39.99",
+    plataforma: "PC / Xbox",
+    imagen: "/imagenes/resident-evil-6-switch-hero.webp"
+  },
+  {
+    titulo: "Mortal Kombat",
+    genero: "Peleas",
+    precio: "44.99",
+    plataforma: "PS5 / Xbox",
+    imagen: "/imagenes/RFBPUJBS2FFZHLYBQOTNKPT3DY.webp"
+  },
+  {
+    titulo: "Hello neighbor",
+    genero: "Puzzle",
+    precio: "19.99",
+    plataforma: "PC / Switch",
+    imagen: "/imagenes/images (2).jpeg"
+  },
+  {
+    titulo: "The Last of us",
+    genero: "Acción",
+    precio: "29.99",
+    plataforma: "PC",
+    imagen: "/imagenes/images (3).jpeg"
+  }
+];
+---
+
+<MainLayout title="Catálogo">
+  <section class="header-catalog">
+    <h1>Catálogo de Videojuegos</h1>
+    <p>Explora toda nuestra colección disponible para descarga inmediata.</p>
+    
+    <div class="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="Accion">Acción</button>
+      <button class="filter-btn" data-filter="Terror">Terror</button>
+      <button class="filter-btn" data-filter="Aventura">Aventura</button>
+      <button class="filter-btn" data-filter="Peleas">Peleas</button>
+    </div>
+  </section>
+
+  <section class="grid" id="games-grid">
+    {catalogoJuegos.map((juego) => (
+      <div class="game-item" data-category={juego.genero}>
+        <GameCard 
+          titulo={juego.titulo}
+          genero={juego.genero}
+          precio={juego.precio}
+          plataforma={juego.plataforma}
+          imagen={juego.imagen}
+        />
+      </div>
+    ))}
+  </section>
+</MainLayout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.game-item');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      items.forEach((item) => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'todos' || category === filter) {
+          (item as HTMLElement).style.display = 'block';
+        } else {
+          (item as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .header-catalog {
+    text-align: center;
+    margin: 3rem 0;
+  }
+
+  .header-catalog h1 {
+    font-size: 2.5rem;
+    color: #ff4d8d;
+  }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background-color: #1f1824;
+    color: #f5edf2;
+    border: 1px solid #ff4d8d66;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background-color: #ff4d8d;
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+  }
+</style>

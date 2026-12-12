@@ -1,0 +1,186 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Comunidad">
+  <section class="community-header">
+    <h1>Comunidad & Reseñas</h1>
+    <p>Comparte tu opinión sobre tus juegos favoritos con otros jugadores.</p>
+  </section>
+
+  <div class="community-layout">
+    <!-- Formulario para agregar reseña -->
+    <section class="form-box">
+      <h2>Escribe una reseña</h2>
+      <form id="review-form">
+        <label for="user">Tu Nickname</label>
+        <input type="text" id="user" placeholder="Ej. GamerGirl_99" required />
+
+        <label for="game">Videojuego</label>
+        <input type="text" id="game" placeholder="Ej. BioHazard: Outbreak Zero" required />
+
+        <label for="comment">Tu Opinión</label>
+        <textarea id="comment" rows="4" placeholder="¿Qué te pareció la historia o jugabilidad?" required></textarea>
+
+        <button type="submit" class="btn-submit">Publicar Reseña</button>
+      </form>
+    </section>
+
+    <!-- Lista de reseñas -->
+    <section class="reviews-list" id="reviews-container">
+      <h2>Últimas opiniones</h2>
+      
+      <article class="review-card">
+        <div class="review-top">
+          <strong>@ShadowHunter</strong>
+          <span>⭐⭐⭐⭐⭐</span>
+        </div>
+        <p class="game-tag">Juego: Cyber Shadow: Neon City</p>
+        <p>Los gráficos y la banda sonora son increíbles. Totalmente recomendado si te gusta la acción rápida.</p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <strong>@ValenPlays</strong>
+          <span>⭐⭐⭐⭐⭐</span>
+        </div>
+        <p class="game-tag">Juego: BioHazard: Outbreak Zero</p>
+        <p>Me mantuvo en tensión todo el tiempo. Excelente ambientación y acertijos muy bien diseñados.</p>
+      </article>
+    </section>
+  </div>
+</MainLayout>
+
+<script>
+  const form = document.getElementById('review-form');
+  const container = document.getElementById('reviews-container');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const userInput = document.getElementById('user') as HTMLInputElement;
+    const gameInput = document.getElementById('game') as HTMLInputElement;
+    const commentInput = document.getElementById('comment') as HTMLTextAreaElement;
+
+    const newCard = document.createElement('article');
+    newCard.className = 'review-card';
+    newCard.style.backgroundColor = '#1f1824';
+    newCard.style.padding = '1.3rem';
+    newCard.style.borderRadius = '12px';
+    newCard.style.border = '1px solid #ff4d8d';
+    newCard.style.marginBottom = '1rem';
+
+    newCard.innerHTML = `
+      <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+        <strong>@${userInput.value}</strong>
+        <span>⭐⭐⭐⭐⭐</span>
+      </div>
+      <p style="color: #ff85b3; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem;">Juego: ${gameInput.value}</p>
+      <p>${commentInput.value}</p>
+    `;
+
+    container?.insertBefore(newCard, container.children[1]);
+    (form as HTMLFormElement).reset();
+  });
+</script>
+
+<style>
+  .community-header {
+    text-align: center;
+    margin: 3rem 0;
+  }
+
+  .community-header h1 {
+    font-size: 2.5rem;
+    color: #ff4d8d;
+  }
+
+  .community-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 2.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .community-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-box {
+    background-color: #1f1824;
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid #35273e;
+    height: fit-content;
+  }
+
+  .form-box h2, .reviews-list h2 {
+    margin-bottom: 1.2rem;
+    color: #ffffff;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #e2d1dc;
+  }
+
+  input, textarea {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #453352;
+    background-color: #130e17;
+    color: white;
+    font-family: inherit;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #ff4d8d;
+  }
+
+  .btn-submit {
+    margin-top: 0.5rem;
+    background-color: #ff4d8d;
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-submit:hover {
+    background-color: #e03573;
+  }
+
+  .review-card {
+    background-color: #1f1824;
+    padding: 1.3rem;
+    border-radius: 12px;
+    border: 1px solid #35273e;
+    margin-bottom: 1rem;
+  }
+
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .game-tag {
+    color: #ff85b3;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+</style>
