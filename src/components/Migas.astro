@@ -1,0 +1,73 @@
+---
+export interface PasoMiga {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: PasoMiga[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Migas de pan" class="migas">
+  <ol class="migas-lista">
+    {items.map((item, index) => {
+      const esUltimo = index === items.length - 1;
+      return (
+        <li class="migas-item">
+          {item.href && !esUltimo ? (
+            <a href={item.href} class="migas-enlace">{item.label}</a>
+          ) : (
+            <span class="migas-actual" aria-current="page">{item.label}</span>
+          )}
+          {!esUltimo && <span class="migas-separador" aria-hidden="true">/</span>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .migas {
+    margin-top: 1.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .migas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .migas-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .migas-enlace {
+    color: #ff85b3;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .migas-enlace:hover {
+    color: #ff4d8d;
+    text-decoration: underline;
+  }
+
+  .migas-separador {
+    color: #9e8a96;
+  }
+
+  .migas-actual {
+    color: #d1c1cb;
+  }
+</style>

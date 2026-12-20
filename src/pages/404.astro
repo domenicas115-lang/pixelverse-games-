@@ -1,0 +1,96 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout title="404 | Nivel no encontrado">
+  <section class="error-404">
+    <span class="tag">ERROR 404 · GAME OVER</span>
+    <h1>404</h1>
+    <h2>Nivel no encontrado</h2>
+    <p>
+      Parece que te saliste del mapa. La ruta o el juego que buscas no existe en PixelVerse.
+    </p>
+    <div class="acciones">
+      <a href="/" class="btn-primary">Volver al Inicio</a>
+      <a href="/catalogo" class="btn-secondary">Ir al Catálogo</a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .error-404 {
+    margin: 3rem auto;
+    padding: 4rem 2rem;
+    max-width: 720px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2b142c 0%, #16111a 100%);
+    border: 1px solid #ff4d8d55;
+    text-align: center;
+  }
+
+  .tag {
+    background-color: #ff4d8d22;
+    color: #ff75a8;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border: 1px solid #ff4d8d;
+  }
+
+  .error-404 h1 {
+    font-size: 5rem;
+    margin: 1rem 0 0.25rem;
+    color: #ff4d8d;
+    line-height: 1;
+  }
+
+  .error-404 h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .error-404 p {
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    color: #d1c1cb;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .acciones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background-color: #ff4d8d;
+    color: #ffffff;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background-color: #e03573;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: #ff85b3;
+    border: 2px solid #ff4d8d;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ff4d8d22;
+  }
+</style>

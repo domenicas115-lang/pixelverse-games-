@@ -1,0 +1,68 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Migas from "../../components/Migas.astro";
+import GameCard from "../../components/GameCard.astro";
+import { obtenerCategorias, obtenerJuegosPorCategoria } from "../../data/data";
+
+export function getStaticPaths() {
+  const categorias = obtenerCategorias();
+
+  return categorias.map((cat) => ({
+    params: { slug: cat.slug },
+    props: {
+      nombreCategoria: cat.nombre,
+      juegosFiltrados: obtenerJuegosPorCategoria(cat.slug),
+    },
+  }));
+}
+
+const { nombreCategoria, juegosFiltrados } = Astro.props;
+---
+
+<MainLayout title={nombreCategoria}>
+  <Migas
+    items={[
+      { label: "Inicio", href: "/" },
+      { label: "Catálogo", href: "/catalogo" },
+      { label: nombreCategoria },
+    ]}
+  />
+
+  <h1 class="section-title">🎮 {nombreCategoria}</h1>
+
+  <div class="grid">
+    {juegosFiltrados.map((juego) => (
+      <a href={`/juego/${juego.id}`} class="card-link">
+        <GameCard
+          titulo={juego.titulo}
+          genero={juego.genero}
+          precio={juego.precio}
+          plataforma={juego.plataforma}
+          imagen={juego.imagen}
+        />
+      </a>
+    ))}
+  </div>
+</MainLayout>
+
+<style>
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid #ff4d8d;
+    padding-left: 1rem;
+  }
+
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
+  }
+</style>

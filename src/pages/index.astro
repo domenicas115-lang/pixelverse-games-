@@ -1,30 +1,10 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import GameCard from '../components/GameCard.astro';
+import { juegos, obtenerCategorias } from '../data/data';
 
-const destacados = [
-  {
-    titulo: "Cyber Shadow: Neon City",
-    genero: "Acción / Aventura",
-    precio: "49.99",
-    plataforma: "PS5 / PC",
-    imagen: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
-  },
-  {
-    titulo: "Elden Valkyrie",
-    genero: "Aventura",
-    precio: "59.99",
-    plataforma: "Multiplataforma",
-    imagen: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80"
-  },
-  {
-    titulo: "BioHazard: Outbreak Zero",
-    genero: "Survival Horror",
-    precio: "39.99",
-    plataforma: "PC / Xbox",
-    imagen: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80"
-  }
-];
+const categorias = obtenerCategorias();
+const destacados = juegos.slice(0, 3);
 ---
 
 <MainLayout title="Inicio">
@@ -40,17 +20,30 @@ const destacados = [
     </div>
   </section>
 
+  <section class="categories">
+    <h2 class="section-title">🎮 Explora por Categoría</h2>
+    <div class="category-list">
+      {categorias.map((cat) => (
+        <a href={`/categoria/${cat.slug}`} class="category-chip">
+          {cat.nombre}
+        </a>
+      ))}
+    </div>
+  </section>
+
   <section class="featured">
     <h2 class="section-title">🔥 Juegos Destacados de la Semana</h2>
     <div class="grid">
       {destacados.map((juego) => (
-        <GameCard 
-          titulo={juego.titulo}
-          genero={juego.genero}
-          precio={juego.precio}
-          plataforma={juego.plataforma}
-          imagen={juego.imagen}
-        />
+        <a href={`/juego/${juego.id}`} class="card-link">
+          <GameCard 
+            titulo={juego.titulo}
+            genero={juego.genero}
+            precio={juego.precio}
+            plataforma={juego.plataforma}
+            imagen={juego.imagen}
+          />
+        </a>
       ))}
     </div>
   </section>
@@ -129,6 +122,7 @@ const destacados = [
     background-color: #ff4d8d22;
   }
 
+  .categories,
   .featured {
     margin-top: 4rem;
   }
@@ -138,6 +132,33 @@ const destacados = [
     margin-bottom: 1.8rem;
     border-left: 5px solid #ff4d8d;
     padding-left: 1rem;
+  }
+
+  .category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .category-chip {
+    background-color: #2b142c;
+    color: #ff85b3;
+    border: 1px solid #ff4d8d66;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s;
+  }
+
+  .category-chip:hover {
+    background-color: #ff4d8d;
+    color: #ffffff;
+  }
+
+  .card-link {
+    text-decoration: none;
+    color: inherit;
   }
 
   .grid {
